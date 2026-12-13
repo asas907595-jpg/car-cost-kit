@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9540f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
+<title>타이어 규격 해석·교체 비용 계산기 (2026) | 225/45R17 91W | 차계부랩</title>
+<meta name="description" content="타이어 규격 225/45R17 91W를 넣으면 단면폭·편평비·사이드월·외경·하중지수·속도등급을 해설하고, 2짝·4짝 교체 예산과 마모 기준 잔여 주행거리를 계산합니다.">
+<link rel="canonical" href="https://asas907595-jpg.github.io/car-cost-kit/calculators/tire-size.html">
+<meta name="google-adsense-account" content="ca-pub-2724184968728867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="타이어 규격 해석 & 교체 비용 계산기 | 차계부랩">
+<meta property="og:description" content="규격 읽기부터 교체 시기·예산까지 한 번에 계산합니다.">
+<meta property="og:url" content="https://asas907595-jpg.github.io/car-cost-kit/calculators/tire-size.html">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="차계부랩 홈">
+      <span class="brand-mark" aria-hidden="true">차</span>
+      <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="./index.html">계산기</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="./total-cost.html">총유지비</a>
+      <a href="./insurance-mileage.html">보험 환급</a>
+      <a href="./tire-size.html">타이어</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><div class="wrap"><p class="note note-amber" style="margin:16px 0">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 결과가 표시됩니다.</p></div></noscript>
+  <nav class="crumbs wrap" aria-label="위치">
+    <ol>
+      <li><a href="../index.html">홈</a></li>
+      <li><a href="./index.html">계산기</a></li>
+      <li aria-current="page">타이어 규격</li>
+    </ol>
+  </nav>
+
+  <div class="page-intro">
+    <div class="wrap">
+      <span class="kicker">Calculator 03</span>
+      <h1>타이어 규격 해석 & 교체 비용 계산기</h1>
+      <p>타이어 옆면의 <strong>225/45R17 91W</strong>는 단순한 상품명이 아닙니다. 폭, 높이, 휠 크기, 견디는 무게와 속도가 모두 들어 있습니다. 규격을 넣으면 계산식으로 풀어 주고, 교체 시기와 2짝·4짝 예산까지 계산합니다.</p>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="wrap calc-layout">
+
+      <form class="card calc-form" id="tireForm" autocomplete="off">
+        <h2>타이어 정보 입력</h2>
+
+        <div class="field">
+          <label for="trSize">타이어 규격</label>
+          <input type="text" id="trSize" value="225/45R17 91W" placeholder="예: 225/45R17 91W" spellcheck="false">
+          <span class="hint">225(단면폭) / 45(편평비) R17(림) 91(하중지수) W(속도등급). 공백과 소문자도 인식합니다.</span>
+        </div>
+
+        <fieldset>
+          <legend>마모 상태</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="trDepth">현재 홈 깊이</label>
+              <div class="input-unit"><input type="number" id="trDepth" value="5.5" min="0" max="20" step="0.1" inputmode="decimal"><span class="unit">mm</span></div>
+            </div>
+            <div class="field">
+              <label for="trNew">새 타이어 홈 깊이</label>
+              <div class="input-unit"><input type="number" id="trNew" value="8" min="2" max="20" step="0.1" inputmode="decimal"><span class="unit">mm</span></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="trKm">연간 주행거리</label>
+              <div class="input-unit"><input type="number" id="trKm" value="12000" min="0" step="1000" inputmode="numeric"><span class="unit">km</span></div>
+            </div>
+            <div class="field">
+              <label for="trWear">1만 km당 마모량</label>
+              <div class="input-unit"><input type="number" id="trWear" value="1.6" min="0.1" max="5" step="0.1" inputmode="decimal"><span class="unit">mm</span></div>
+            </div>
+          </div>
+          <span class="hint">새 타이어 8mm에서 1.6mm까지 4만 km 주행이면 1만 km당 약 1.6mm입니다.</span>
+        </fieldset>
+
+        <fieldset>
+          <legend>교체 예산</legend>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="trPrice">타이어 1본 가격</label>
+              <div class="input-unit"><input type="number" id="trPrice" value="110000" min="0" step="5000" inputmode="numeric"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="trMount">1본 장착비</label>
+              <div class="input-unit"><input type="number" id="trMount" value="15000" min="0" step="1000" inputmode="numeric"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="trCount">교체 짝수</label>
+              <select id="trCount">
+                <option value="4" selected>4짝</option>
+                <option value="2">2짝</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="trAge">타이어 제조 후 경과 연수</label>
+          <div class="input-unit"><input type="number" id="trAge" value="3" min="0" max="15" step="1" inputmode="numeric"><span class="unit">년</span></div>
+          <span class="hint">사이드월 DOT 끝 4자리(예: 3824 = 2024년 38주)로 확인합니다.</span>
+        </div>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="submit">계산</button>
+        </div>
+      </form>
+
+      <aside class="calc-result" aria-live="polite">
+        <p class="res-kicker">해석한 규격</p>
+        <p class="res-main" id="trSizeLabel" style="font-size:1.5rem">225/45 R17 91W</p>
+        <p class="res-sub" id="trWarn">–</p>
+
+        <ul class="res-list">
+          <li class="is-key"><span>외경</span><b id="trOuter">–</b></li>
+          <li><span>단면폭</span><b id="trWidth">–</b></li>
+          <li><span>사이드월 높이</span><b id="trSide">–</b></li>
+          <li><span>속도등급</span><b id="trSpeed">–</b></li>
+          <li><span>하중지수</span><b id="trLoad">–</b></li>
+        </ul>
+
+        <ul class="res-list">
+          <li class="is-key"><span>교체 비용(선택 짝수)</span><b id="trCost">–</b></li>
+          <li><span>상세</span><b class="long" id="trCostDetail">–</b></li>
+          <li><span>2짝 총비용</span><b id="trCost2">–</b></li>
+          <li><span>4짝 총비용</span><b id="trCost4">–</b></li>
+          <li><span>주행 km당 비용</span><b id="trCostKm">–</b></li>
+        </ul>
+
+        <ul class="res-list">
+          <li class="is-good"><span>법정 한계(1.6mm)까지</span><b id="trRemainKm">–</b></li>
+          <li><span>예상 사용 기간</span><b class="long" id="trRemainMonths">–</b></li>
+          <li><span>3mm까지</span><b class="long" id="trTo3">–</b></li>
+          <li><span>권장 로테이션</span><b id="trRotation">–</b></li>
+        </ul>
+
+        <p class="res-note" id="trCompat">–</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="wrap narrow prose">
+      <h2>규격을 계산식으로 풀면</h2>
+      <p><strong>225/45R17 91W</strong>를 기준으로 보겠습니다.</p>
+      <table>
+        <thead><tr><th>표기</th><th>의미</th><th>계산</th></tr></thead>
+        <tbody>
+          <tr><td>225</td><td>단면폭(mm)</td><td>타이어 폭 225mm</td></tr>
+          <tr><td>45</td><td>편평비(%)</td><td>사이드월 높이 = 225 × 45% = 101.25mm</td></tr>
+          <tr><td>R</td><td>구조</td><td>래디얼(방사형)</td></tr>
+          <tr><td>17</td><td>림 지름(인치)</td><td>17 × 25.4 = 431.8mm</td></tr>
+          <tr><td>91</td><td>하중지수</td><td>1본당 615kg</td></tr>
+          <tr><td>W</td><td>속도등급</td><td>최고 270km/h</td></tr>
+        </tbody>
+      </table>
+      <p>외경은 <strong>431.8 + 2 × 101.25 = 634.3mm</strong>입니다. 둘레는 약 1,993mm이므로 1km를 달릴 때 타이어가 약 502회 회전합니다. 이 외경이 차량의 속도계·주행거리계 기준이 되기 때문에, 규격을 바꿀 때는 외경 차이를 ±2% 안으로 맞추는 것이 일반적입니다.</p>
+
+      <h2>속도등급과 하중지수</h2>
+      <table>
+        <thead><tr><th>속도등급</th><th class="num">최고속도</th><th>하중지수</th><th class="num">1본당 하중</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td class="num">180km/h</td><td>88</td><td class="num">560kg</td></tr>
+          <tr><td>T</td><td class="num">190km/h</td><td>91</td><td class="num">615kg</td></tr>
+          <tr><td>H</td><td class="num">210km/h</td><td>94</td><td class="num">670kg</td></tr>
+          <tr><td>V</td><td class="num">240km/h</td><td>97</td><td class="num">730kg</td></tr>
+          <tr><td>W</td><td class="num">270km/h</td><td>100</td><td class="num">800kg</td></tr>
+          <tr><td>Y</td><td class="num">300km/h</td><td>105</td><td class="num">925kg</td></tr>
+        </tbody>
+      </table>
+      <p>하중지수·속도등급이 출고 규격보다 낮으면 보험·차량 안전 기준에서 문제가 될 수 있습니다. 같은 규격이라도 하중지수가 높은 타이어는 승차감이 조금 단단해질 수 있습니다.</p>
+
+      <h2>교체 시기 판단</h2>
+      <ul class="checklist warn">
+        <li><strong>1.6mm 이하</strong> — 법정 마모 한계. 자동차 검사에서도 문제가 됩니다.</li>
+        <li><strong>3mm 안팎</strong> — 빗길 제동력이 눈에 띄게 떨어지는 구간. 교체를 준비할 시점입니다.</li>
+        <li><strong>제조 후 6년</strong> — 현대자동차 설명서 기준. 홈이 남아도 교체를 권장합니다.</li>
+        <li><strong>옆면 부풀음·균열·코드 노출</strong> — 깊이와 무관하게 즉시 교체 또는 점검.</li>
+      </ul>
+      <div class="note">
+        <span class="note-title">2짝만 바꿀 때</span>
+        <p>새 타이어는 뒤축에 장착하는 것이 일반적입니다. 앞축에 새 타이어를 달면 빗길에서 뒤가 먼저 미끄러질 위험이 커지기 때문입니다. 다만 차량 설명서와 타이어 매장의 권고가 우선이며, 가능하면 4짝을 같은 브랜드·패턴으로 맞추는 것이 안정적입니다.</p>
+      </div>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>규격을 바꾸면 승차감이 어떻게 달라지나요?</summary>
+          <div class="faq-body"><p>편평비가 낮아지면(예: 45 → 40) 사이드월이 얇아져 노면 충격이 더 전달되고 조향 반응은 빨라집니다. 편평비가 높아지면 반대입니다. 외경을 유지하려면 단면폭과 편평비를 함께 조정해야 하며, 휠 폭 허용 범위와 브레이크 캘리퍼 간섭도 확인해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>계산기의 잔여 주행거리는 얼마나 믿을 수 있나요?</summary>
+          <div class="faq-body"><p>지금까지의 마모 속도가 앞으로도 같다고 가정한 산술 추정입니다. 급제동·과속·편마모·공기압 부족이 있으면 훨씬 빨리 닳습니다. 제조 후 6년이 먼저 오면 연수가 기준이 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>타이어 가격은 어느 정도가 적당한가요?</summary>
+          <div class="faq-body"><p>225/45R17 승용 타이어는 브랜드·패턴에 따라 1본 8만~20만 원대가 흔하고, 장착·밸런싱·폐타이어 처리비로 1본당 1만~2만 원이 붙습니다. 4짝 교체 시 40만~90만 원을 예산으로 잡습니다. 정확한 가격은 타이어 매장·온라인몰 견적을 비교하세요.</p></div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="../guides/tire-sidewall-2026.html">타이어 옆면 숫자·영문 읽는 법과 사이드월 손상 기준</a></li>
+          <li><a href="./total-cost.html">총유지비 계산기 — 타이어비를 연간 정비비에 반영</a></li>
+          <li><a href="../guides/oil-brake-pad-2026.html">엔진오일·브레이크패드 교체 주기</a></li>
+        </ul>
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">차</span>
+        <div>
+          <strong>차계부랩 편집팀</strong><br>
+          자동차 및 자동차부품의 성능과 기준에 관한 규칙(마모한계 1.6mm), 제조사 취급설명서(제조 6년), 타이어 제조사 안내(3mm 권고)를 함께 확인해 정리했습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">차</span>
+          <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+        </a>
+        <p>자동차 유지비를 숫자로 관리하는 계산기·가이드 허브. 2026년 한국 제도 기준으로 정리합니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./total-cost.html">총유지비</a></li>
+          <li><a href="./insurance-mileage.html">마일리지 환급</a></li>
+          <li><a href="./tire-size.html">타이어 규격</a></li>
+          <li><a href="./car-tax-fuel.html">자동차세·유류비</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>가이드</h3>
+        <ul>
+          <li><a href="../guides/insurance-mileage-2026.html">보험 환급 전략</a></li>
+          <li><a href="../guides/tire-sidewall-2026.html">타이어 읽는 법</a></li>
+          <li><a href="../guides/car-tax-prepay-2026.html">자동차세 연납</a></li>
+          <li><a href="../guides/toll-discount-2026.html">통행료 감면</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> 차계부랩 · CarCost Kit. All rights reserved.</p>
+      <p>문의: asas907593@gmail.com</p>
+    </div>
+    <p class="footer-disclaimer">차계부랩의 계산 결과와 콘텐츠는 일반적인 정보 제공을 목적으로 하며, 법률·세무·정비에 대한 공식 판단을 대신하지 않습니다. 실제 세액·보험료·통행료는 관할 기관과 계약 조건에 따라 달라질 수 있으므로 위택스, 보험사, 한국도로공사 등 공식 안내를 함께 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script src="../js/calc-tire.js"></script>
+<script src="../js/ui-tire.js"></script>
+</body>
+</html>

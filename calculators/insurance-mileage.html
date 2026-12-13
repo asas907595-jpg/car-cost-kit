@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9540f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
+<title>자동차보험 마일리지 환급금 계산기 (2026) | 주행거리별 할인 | 차계부랩</title>
+<meta name="description" content="연간 주행거리와 보험사별 마일리지 특약 할인율로 만기 환급금을 계산합니다. KB·삼성·현대·DB·한화 구간표와 사진 등록·커넥티드 방식 차이, 환급 조건을 정리했습니다.">
+<link rel="canonical" href="https://asas907595-jpg.github.io/car-cost-kit/calculators/insurance-mileage.html">
+<meta name="google-adsense-account" content="ca-pub-2724184968728867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="자동차보험 마일리지 환급금 계산기 | 차계부랩">
+<meta property="og:description" content="주행거리 구간별 예상 환급액과 할인율을 보험사 기준으로 계산합니다.">
+<meta property="og:url" content="https://asas907595-jpg.github.io/car-cost-kit/calculators/insurance-mileage.html">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .data-table tr.row-active td { background: #fff0e4; font-weight: 700; color: var(--slate-900); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="차계부랩 홈">
+      <span class="brand-mark" aria-hidden="true">차</span>
+      <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="./index.html">계산기</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="./total-cost.html">총유지비</a>
+      <a href="./insurance-mileage.html">보험 환급</a>
+      <a href="./tire-size.html">타이어</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><div class="wrap"><p class="note note-amber" style="margin:16px 0">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 결과가 표시됩니다.</p></div></noscript>
+  <nav class="crumbs wrap" aria-label="위치">
+    <ol>
+      <li><a href="../index.html">홈</a></li>
+      <li><a href="./index.html">계산기</a></li>
+      <li aria-current="page">마일리지 환급</li>
+    </ol>
+  </nav>
+
+  <div class="page-intro">
+    <div class="wrap">
+      <span class="kicker">Calculator 02</span>
+      <h1>자동차보험 마일리지 환급금 계산기</h1>
+      <p>1년에 얼마나 타느냐로 보험료 일부를 돌려받는 <strong>주행거리(마일리지) 특약</strong>. 연간 주행거리와 보험사를 고르면 예상 환급액과 지금 구간, 한 구간 더 내려가려면 몇 km를 줄여야 하는지 계산합니다.</p>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="wrap calc-layout">
+
+      <form class="card calc-form" id="miForm" autocomplete="off">
+        <h2>계약 조건 입력</h2>
+        <p class="hint" style="margin-top:-6px">마일리지 특약에 가입한 계약이어야 환급 대상입니다. 미가입 상태라면 다음 갱신 때 가입 여부를 확인하세요.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="miPremium">연간 보험료</label>
+            <div class="input-unit"><input type="number" id="miPremium" value="800000" min="0" step="10000" inputmode="numeric"><span class="unit">원</span></div>
+            <span class="hint">마일리지 할인은 긴급출동서비스·특약 보험료를 뺀 보험료에 적용됩니다.</span>
+          </div>
+          <div class="field">
+            <label for="miKm">연간 주행거리</label>
+            <div class="input-unit"><input type="number" id="miKm" value="8000" min="0" step="500" inputmode="numeric"><span class="unit">km</span></div>
+            <span class="hint">만기 시 계기판 주행거리에서 개시 시 주행거리를 뺀 값(연환산).</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="miInsurer">보험사</label>
+          <select id="miInsurer">
+            <option value="average" selected>시장 대표값(평균)</option>
+          </select>
+          <span class="hint">보험사별 공시 할인율(2025~2026년)을 정리한 표입니다. 실제 가입 시점·연령·차종에 따라 달라집니다.</span>
+        </div>
+
+        <fieldset>
+          <legend>주행거리 등록 방식</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="miMode" value="photo" checked> 계기판 사진 등록</label>
+            <label><input type="radio" name="miMode" value="connected"> 커넥티드 자동 전송</label>
+          </div>
+          <span class="hint">현대·기아·KG모빌리티 차량은 제조사 커넥티드 서비스 동의 시 자동 전송이 가능하고, 보험사에 따라 1~5%p 더 높은 할인율이 적용됩니다.</span>
+        </fieldset>
+
+        <div class="field" style="margin-bottom:6px">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600">
+            <input type="checkbox" id="miEV" style="width:18px;height:18px;min-height:auto;accent-color:var(--orange)">
+            전기·수소차 (별도 할인율 적용 보험사)
+          </label>
+        </div>
+
+        <div class="calc-actions" style="margin-top:18px">
+          <button class="btn btn-primary" type="submit">환급액 계산</button>
+        </div>
+      </form>
+
+      <aside class="calc-result" aria-live="polite">
+        <p class="res-kicker">예상 환급액</p>
+        <p class="res-main em" id="miRefund">0원</p>
+        <p class="res-sub" id="miBracket">–</p>
+        <span class="res-badge" id="miBadge">–</span>
+
+        <ul class="res-list">
+          <li class="is-key"><span>적용 할인율</span><b id="miRate">–</b></li>
+          <li><span>환급 후 실부담</span><b id="miPaid">–</b></li>
+          <li><span>등록 방식</span><b id="miApplied">–</b></li>
+        </ul>
+
+        <div class="table-wrap" style="margin-top:16px;background:transparent;border-color:rgba(255,255,255,.2);box-shadow:none">
+          <table class="data-table" style="min-width:0;background:transparent;color:#e7eef2">
+            <thead>
+              <tr><th style="background:rgba(255,255,255,.08);color:#cfe0e8;border-bottom-color:#9fb4c1">주행거리 구간</th><th class="num" style="background:rgba(255,255,255,.08);color:#cfe0e8;border-bottom-color:#9fb4c1">할인율</th><th class="num" style="background:rgba(255,255,255,.08);color:#cfe0e8;border-bottom-color:#9fb4c1">환급액</th></tr>
+            </thead>
+            <tbody id="miRows"></tbody>
+          </table>
+        </div>
+
+        <p class="res-note" id="miNext">연간 주행거리를 입력하면 다음 구간 안내가 나옵니다.</p>
+        <p class="res-note" id="miNote" style="border-left-color:#4bd6a8">–</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="wrap narrow prose">
+      <h2>마일리지 특약은 '후할인'입니다</h2>
+      <p>가입할 때 보험료를 깎아 주는 '선할인'이 아니라, 1년 계약이 끝난 뒤 실제 주행거리를 확인해 <strong>이미 낸 보험료의 일부를 돌려주는 후할인</strong> 구조입니다. 그래서 두 가지를 놓치면 환급이 사라집니다.</p>
+      <ul class="checklist">
+        <li><strong>가입 시점</strong> — 보험기간이 1년인 계약만 가입할 수 있습니다. 중도에 넣으려면 잔여 기간이 3개월 이상이어야 하는 경우가 많습니다.</li>
+        <li><strong>최초 주행거리 등록</strong> — 보험 개시일 전후 정해진 기간(보통 개시 후 15일 이내)에 번호판·계기판 사진 2장을 올려야 합니다.</li>
+        <li><strong>만기 주행거리 등록</strong> — 만기 45일 전부터 만기 후 30일 이내. 이 기간을 넘기면 그해 환급은 없습니다.</li>
+        <li><strong>정산</strong> — 카드 부분취소나 계좌 입금, 또는 다음 갱신 보험료 차감으로 처리됩니다.</li>
+      </ul>
+      <div class="note note-amber">
+        <span class="note-title">승용차요일제와 동시 가입 불가</span>
+        <p>마일리지 특약과 승용차요일제 특약은 함께 가입할 수 없는 보험사가 많습니다. 두 특약의 할인 폭을 비교해 유리한 쪽을 고르세요. 요일제는 주 1일 운행을 지켜야 하므로 실제 운행 패턴과 맞는지도 봐야 합니다.</p>
+      </div>
+
+      <h2>구간 경계에서 유리해지는 법</h2>
+      <p>마일리지 할인은 연속식이 아니라 <strong>계단식</strong>입니다. 2,001km를 타면 2,000km 이하 구간의 할인을 받지 못하고, 4,000km 이하 구간으로 내려갑니다. 그래서 경계 바로 위에 있는 사람은 조금만 줄여도 환급이 크게 늘어납니다.</p>
+      <table>
+        <thead><tr><th>연간 주행거리(KB 사진 등록 기준)</th><th class="num">할인율</th><th class="num">80만 원 보험료 환급</th></tr></thead>
+        <tbody>
+          <tr><td>2,000km 이하</td><td class="num">35.0%</td><td class="num">280,000원</td></tr>
+          <tr><td>4,000km 이하</td><td class="num">30.0%</td><td class="num">240,000원</td></tr>
+          <tr><td>6,000km 이하</td><td class="num">26.0%</td><td class="num">208,000원</td></tr>
+          <tr><td>8,000km 이하</td><td class="num">20.5%</td><td class="num">164,000원</td></tr>
+          <tr><td>10,000km 이하</td><td class="num">17.0%</td><td class="num">136,000원</td></tr>
+          <tr><td>12,000km 이하</td><td class="num">7.1%</td><td class="num">56,800원</td></tr>
+          <tr><td>15,000km 이하</td><td class="num">5.0%</td><td class="num">40,000원</td></tr>
+        </tbody>
+      </table>
+      <p class="source">출처: KB손해보험 다이렉트 공시(개인용 승용차·사진 등록·후할인 기준). 보험사·가입 시점에 따라 표가 달라집니다.</p>
+
+      <h2>보험사별 특징</h2>
+      <ul>
+        <li><strong>삼성화재</strong> — 1,000km 단위로 구간이 세분화되어 있고, 전기·수소차는 같은 구간에서 2~4%p 더 높습니다. 사진 등록 기준이며 OBD 방식은 운영하지 않습니다.</li>
+        <li><strong>현대해상</strong> — 1,000km 이하 구간이 따로 있어 초단거리 운전자에게 유리합니다. 커넥티드 방식이 1~2%p 높고, 18,000km 이하까지 소액 할인이 남습니다.</li>
+        <li><strong>DB손해보험</strong> — 1,000km 단위 구간이 가장 촘촘하고, 전기·수소차 우대 폭이 큽니다.</li>
+        <li><strong>한화손해보험</strong> — 15,000km를 넘겨도 18,000km 이하까지 2% 할인이 남습니다.</li>
+        <li><strong>KB손해보험</strong> — 사진 등록과 커넥티드의 차이가 커서, 커넥티드 대상 차량이면 이득이 큽니다.</li>
+      </ul>
+
+      <h2>환급이 거절되는 흔한 이유</h2>
+      <ul class="checklist warn">
+        <li>만기 후 30일이 지나 계기판 사진을 등록함</li>
+        <li>사진에 번호판이나 주행거리가 흐리게 찍힘 (촬영 후 2일 이내 사진만 인정하는 경우가 많음)</li>
+        <li>연환산 주행거리보다 실제 주행거리가 크게 초과 (예: 11개월 계약을 12개월로 환산)</li>
+        <li>렌터카·법인차·이륜차 등 특약 가입 대상이 아닌 차량</li>
+        <li>보험기간이 1년 미만인 단기 계약</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>주행거리를 줄이려고 일부러 차를 덜 탈 가치가 있나요?</summary>
+          <div class="faq-body"><p>구간 경계 바로 위라면 가치가 있습니다. 예를 들어 4,100km를 탔고 4,000km 구간과 6,000km 구간의 할인율 차이가 4%p라면, 80만 원 보험료에서 3만 2,000원 차이입니다. 100km를 줄이기 위해 대중교통을 쓰는 비용이 그보다 크다면 의미가 없습니다. 계산기에서 '한 구간 더 내려가려면 몇 km'와 늘어나는 환급액을 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>연중에 차를 팔면 환급은 어떻게 되나요?</summary>
+          <div class="faq-body"><p>보험을 해지하면 원칙적으로 마일리지 정산 대상이 아닙니다. 다만 같은 보험사에서 새 차로 승계하거나 잔여 기간이 3개월 이상인 계약에 특약을 추가하는 방식은 보험사별로 다르므로, 해지 전에 콜센터에 정산 가능 여부를 확인하는 것이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>커넥티드 자동 전송은 무엇인가요?</summary>
+          <div class="faq-body"><p>현대·기아·KG모빌리티의 커넥티드 서비스(블루링크 등) 운행정보를 보험사가 제공받아 주행거리를 자동으로 확인하는 방식입니다. 사진을 찍어 올릴 필요가 없고 할인율이 더 높은 경우가 많지만, 제조사 데이터 제공 동의와 보험사별 대상 차량 확인이 필요합니다.</p></div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="../guides/insurance-mileage-2026.html">마일리지 특약 환급 조건과 주행거리별 유리한 전략 (심화)</a></li>
+          <li><a href="./total-cost.html">총유지비 계산기 — 보험료가 차지하는 비중 확인</a></li>
+          <li><a href="../guides/toll-discount-2026.html">고속도로 통행료 감면 총정리</a></li>
+        </ul>
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">차</span>
+        <div>
+          <strong>차계부랩 편집팀</strong><br>
+          보험사 공시 자료와 다이렉트 상품 안내를 바탕으로 정리했습니다. 할인율은 법정 요율이 아니라 보험사 상품운영 규정이므로, 가입 전 해당 보험사 공식 안내를 확인하세요.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">차</span>
+          <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+        </a>
+        <p>자동차 유지비를 숫자로 관리하는 계산기·가이드 허브. 2026년 한국 제도 기준으로 정리합니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./total-cost.html">총유지비</a></li>
+          <li><a href="./insurance-mileage.html">마일리지 환급</a></li>
+          <li><a href="./tire-size.html">타이어 규격</a></li>
+          <li><a href="./car-tax-fuel.html">자동차세·유류비</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>가이드</h3>
+        <ul>
+          <li><a href="../guides/insurance-mileage-2026.html">보험 환급 전략</a></li>
+          <li><a href="../guides/tire-sidewall-2026.html">타이어 읽는 법</a></li>
+          <li><a href="../guides/car-tax-prepay-2026.html">자동차세 연납</a></li>
+          <li><a href="../guides/toll-discount-2026.html">통행료 감면</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> 차계부랩 · CarCost Kit. All rights reserved.</p>
+      <p>문의: asas907593@gmail.com</p>
+    </div>
+    <p class="footer-disclaimer">차계부랩의 계산 결과와 콘텐츠는 일반적인 정보 제공을 목적으로 하며, 법률·세무·정비에 대한 공식 판단을 대신하지 않습니다. 실제 세액·보험료·통행료는 관할 기관과 계약 조건에 따라 달라질 수 있으므로 위택스, 보험사, 한국도로공사 등 공식 안내를 함께 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+<script src="../js/calc-mileage.js"></script>
+<script src="../js/ui-mileage.js"></script>
+</body>
+</html>

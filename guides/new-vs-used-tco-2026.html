@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9540f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
+<title>신차 vs 중고차 총소유비용(TCO) 비교와 감가상각 계산 (2026) | 차계부랩</title>
+<meta name="description" content="차값만 비교하면 놓치는 보험료·세금·정비·잔존가치. 5년 총소유비용(TCO)을 같은 조건으로 계산하는 방법과 감가상각 잔존가치율, 신차·중고차가 각각 유리한 경우를 정리했습니다.">
+<link rel="canonical" href="https://asas907595-jpg.github.io/car-cost-kit/guides/new-vs-used-tco-2026.html">
+<meta name="google-adsense-account" content="ca-pub-2724184968728867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="신차 vs 중고차 TCO 비교와 감가상각 계산 기준">
+<meta property="og:description" content="5년 총소유비용으로 신차와 중고차를 같은 조건에서 비교합니다.">
+<meta property="og:url" content="https://asas907595-jpg.github.io/car-cost-kit/guides/new-vs-used-tco-2026.html">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="차계부랩 홈">
+      <span class="brand-mark" aria-hidden="true">차</span>
+      <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="../calculators/index.html">계산기</a>
+      <a href="./index.html">가이드</a>
+      <a href="../calculators/total-cost.html">총유지비</a>
+      <a href="../calculators/insurance-mileage.html">보험 환급</a>
+      <a href="../calculators/tire-size.html">타이어</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="crumbs wrap" aria-label="위치">
+    <ol>
+      <li><a href="../index.html">홈</a></li>
+      <li><a href="./index.html">가이드</a></li>
+      <li aria-current="page">TCO 비교</li>
+    </ol>
+  </nav>
+
+  <article class="article">
+    <div class="wrap">
+      <header class="article-head">
+        <span class="kicker">Guide 05 · 구매</span>
+        <h1>중고차 vs 신차 총소유비용(TCO) 비교 및 감가상각 계산 기준</h1>
+        <p class="lead">신차 3,200만 원과 3년 된 중고차 1,800만 원, 어느 쪽이 더 저렴할까요. 차값만 보면 중고차가 압도적으로 싸 보이지만, 5년 뒤 팔 때 받는 돈과 그동안의 보험·정비비를 넣으면 격차는 크게 줄어듭니다. 그것이 <strong>TCO(총소유비용)</strong>입니다.</p>
+        <div class="meta">
+          <span class="pill">2026년 기준</span>
+          <span>최종 수정 2026-12-13</span>
+          <span>읽는 시간 약 10분</span>
+        </div>
+      </header>
+
+      <div class="toc">
+        <h2>목차</h2>
+        <ol>
+          <li><a href="#what">TCO는 무엇을 넣고 무엇을 빼나</a></li>
+          <li><a href="#depreciation">감가상각 — 가장 큰데 가장 안 보이는 비용</a></li>
+          <li><a href="#example">3,200만 원 신차 vs 1,800만 원 중고차, 5년 비교</a></li>
+          <li><a href="#finance">금융비용과 기회비용</a></li>
+          <li><a href="#when">신차가 유리한 경우, 중고차가 유리한 경우</a></li>
+          <li><a href="#steps">TCO 계산 5단계</a></li>
+          <li><a href="#mistake">흔한 실수</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ol>
+      </div>
+
+      <div class="prose">
+        <h2 id="what"><span class="h-num">01</span>TCO는 무엇을 넣고 무엇을 빼나</h2>
+        <p>TCO는 차를 사서 보유하고 처분할 때까지 실제로 나간 돈과 회수한 돈을 모두 합친 개념입니다. 흔히 차값만 비교하지만, 차값은 TCO의 일부일 뿐입니다.</p>
+        <table>
+          <thead><tr><th>구분</th><th>포함 항목</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr><td>취득</td><td>차량 가격, 취득세·등록비, 탁송·번호판</td><td>초기 일시</td></tr>
+            <tr><td>보유</td><td>보험료, 자동차세, 주차비, 통행료</td><td>고정·반고정</td></tr>
+            <tr><td>운행</td><td>유류비·충전비, 정비·소모품, 타이어</td><td>변동</td></tr>
+            <tr><td>금융</td><td>할부·리스 이자, 기회비용</td><td>조건부</td></tr>
+            <tr><td>처분</td><td>매각 금액(차감), 폐차 비용</td><td>회수</td></tr>
+          </tbody>
+        </table>
+        <p>계산식은 간단합니다. <strong>TCO = 취득비 + 보유·운행비 − 잔존가치</strong>입니다. 여기서 잔존가치를 빼는 것이 핵심입니다. 3,200만 원짜리 신차를 5년 뒤 1,600만 원에 팔면, 실제로 쓴 돈은 1,600만 원(감가상각) plus 운행비입니다.</p>
+
+        <h2 id="depreciation"><span class="h-num">02</span>감가상각 — 가장 큰데 가장 안 보이는 비용</h2>
+        <p>감가상각은 통장에서 빠져나가지 않아 체감이 안 되지만, TCO에서 가장 큰 항목인 경우가 많습니다. 신차는 출고 직후 가장 많이 떨어지고, 이후 완만해집니다. 흔히 쓰는 잔존가치 가정은 다음과 같습니다.</p>
+        <table>
+          <thead><tr><th>보유 연수</th><th class="num">잔존가치율(가정)</th><th class="num">3,200만 원 차량의 가치</th><th class="num">연평균 감가상각</th></tr></thead>
+          <tbody>
+            <tr><td>1년</td><td class="num">80%</td><td class="num">2,560만 원</td><td class="num">640만 원</td></tr>
+            <tr><td>3년</td><td class="num">62%</td><td class="num">1,984만 원</td><td class="num">405만 원</td></tr>
+            <tr><td>5년</td><td class="num">50%</td><td class="num">1,600만 원</td><td class="num">320만 원</td></tr>
+            <tr><td>7년</td><td class="num">41%</td><td class="num">1,312만 원</td><td class="num">270만 원</td></tr>
+            <tr><td>10년</td><td class="num">31%</td><td class="num">992만 원</td><td class="num">221만 원</td></tr>
+          </tbody>
+        </table>
+        <p class="source">국산 승용차의 시장 평균을 단순화한 가정입니다. 차종·색상·주행거리·사고 이력·수입차 여부에 따라 크게 달라지며, 특정 모델의 실제 잔존가치는 중고차 시세로 확인해야 합니다.</p>
+        <p>중요한 점은 <strong>감가상각이 연평균으로 고르지 않다</strong>는 것입니다. 신차는 1년에 20%가까이 떨어지고, 5년이 지나면 연 8~10% 수준으로 둔화됩니다. 그래서 "3년 된 중고차를 사면 가장 큰 감가를 남이 대신 부담한 셈"이라는 말이 나옵니다.</p>
+        <div class="note">
+          <span class="note-title">정액법 vs 실제 시세</span>
+          <p>계산 편의를 위해 (취득가 − 잔존가치) ÷ 보유 연수로 나누는 정액법을 씁니다. 다만 실제 매각가는 시세에 따라 달라지므로, TCO 비교표를 만들 때는 '예상 매각가'를 보수적으로(낮게) 잡는 것이 안전합니다.</p>
+        </div>
+
+        <h2 id="example"><span class="h-num">03</span>3,200만 원 신차 vs 1,800만 원 중고차, 5년 비교</h2>
+        <p>같은 차급에서 신차 3,200만 원과 3년 된 중고차 1,800만 원을 비교한다고 가정합니다. 연 1만 5,000km, 유가 1,847원, 연비 12km/L로 운행비는 같게 두고, 보험·정비만 다르게 잡았습니다.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>항목(연간)</th><th class="num">신차</th><th class="num">3년 중고차</th><th>차이의 이유</th></tr></thead>
+            <tbody>
+              <tr><td>감가상각</td><td class="num">320만 원</td><td class="num">180만 원</td><td>중고차는 큰 감가를 이미 지나감</td></tr>
+              <tr><td>보험료</td><td class="num">100만 원</td><td class="num">80만 원</td><td>차량가액이 낮아 보험료도 낮음</td></tr>
+              <tr><td>자동차세</td><td class="num">42만 원</td><td class="num">42만 원</td><td>배기량 같으면 동일</td></tr>
+              <tr><td>유류비</td><td class="num">231만 원</td><td class="num">231만 원</td><td>연비·주행거리 동일 가정</td></tr>
+              <tr><td>정비·소모품</td><td class="num">50만 원</td><td class="num">90만 원</td><td>보증 종료·노후 부품</td></tr>
+              <tr><td>주차·통행료</td><td class="num">48만 원</td><td class="num">48만 원</td><td>동일</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>연간 합계</td><td class="num">791만 원</td><td class="num">671만 원</td><td>연 120만 원 차이</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p>5년이면 600만 원 차이입니다. 신차가 1,400만 원 더 비싸 보였지만, 감가상각과 보험료 차이를 반영하면 실제 격차는 절반 이하로 줄어듭니다. 여기에 신차의 무이자 할부·보증·안전 사양을 어떻게 평가하느냐가 판단을 가릅니다.</p>
+        <p>반대로 10년 보유하면 어떨까요. 신차는 10년 뒤 31%(992만 원), 중고차는 13년차로 잔존가치가 15% 안팎까지 떨어집니다. 감가상각 총액은 신차 2,208만 원, 중고차 1,800−480=1,320만 원으로 중고차가 여전히 유리하지만, 10년차 이후 정비비가 급증해 차이가 줄어듭니다.</p>
+
+        <h2 id="finance"><span class="h-num">04</span>금융비용과 기회비용</h2>
+        <p>할부·리스로 사면 이자가 TCO에 들어갑니다. 3,200만 원을 5년 할부(연 5%)로 사면 총 이자가 400만 원 안팎입니다. 무이자 할부라면 이자 부담은 0이지만, 차값 할인을 포기하는 경우가 많으므로 '현금 할인가 vs 무이자 할부 총액'을 비교해야 합니다.</p>
+        <p>현금으로 산다면 기회비용도 생각해야 합니다. 1,800만 원을 차에 묶으면 그 돈으로 얻을 수 있었던 이자·투자 수익을 포기하는 셈입니다. 연 3% 수익을 가정하면 5년간 약 280만 원입니다. 반대로 저금리 대출로 차를 사고 현금을 다른 곳에 두는 것이 유리한 경우도 있으므로, 금리와 자신의 자금 사정을 함께 보세요.</p>
+
+        <h2 id="when"><span class="h-num">05</span>신차가 유리한 경우, 중고차가 유리한 경우</h2>
+        <h3>신차가 유리할 수 있는 경우</h3>
+        <ul class="checklist">
+          <li>10년 이상 장기 보유 — 감가상각이 누적될수록 연평균 부담이 줄어듭니다.</li>
+          <li>무이자·저리 할부, 차값 할인, 보조금(전기차·수소차)이 큰 경우</li>
+          <li>보증·무상수리 기간을 활용하고 싶은 경우 (보통 3~5년)</li>
+          <li>안전 사양·ADAS·최신 편의 장비의 가치를 크게 보는 경우</li>
+          <li>법인·사업용으로 감가상각비를 비용 처리하는 경우</li>
+          <li>중고차 시세가 높아 신차와 격차가 작은 인기 차종</li>
+        </ul>
+        <h3>중고차가 유리할 수 있는 경우</h3>
+        <ul class="checklist">
+          <li>3~5년만 타고 바꿀 계획 — 가장 큰 감가 구간을 피합니다.</li>
+          <li>수입차·대형차처럼 초기 감가가 큰 차종</li>
+          <li>초기 자본을 줄이고 현금흐름을 유지하고 싶은 경우</li>
+          <li>보험료·자동차세를 낮추고 싶은 경우 (차량가액·배기량)</li>
+          <li>첫 차라 긁힘·사고 부담이 적은 차가 필요한 경우</li>
+        </ul>
+        <p>결론은 '무조건 중고차'도 '무조건 신차'도 아닙니다. 보유 기간, 할부 조건, 차종의 감가 곡선, 정비 리스크를 같은 표에 놓고 비교해야 합니다.</p>
+
+        <h2 id="steps"><span class="h-num">06</span>TCO 계산 5단계</h2>
+        <ol>
+          <li><strong>보유 기간을 정합니다.</strong> 3년·5년·10년 중 현실적인 기간을 고릅니다. 기간이 길수록 감가상각의 연평균 부담이 줄어듭니다.</li>
+          <li><strong>예상 매각가를 보수적으로 잡습니다.</strong> 같은 연식·주행거리 매물의 시세를 3~4개 확인해 가장 낮은 값에 가깝게 잡습니다.</li>
+          <li><strong>연간 운행비를 계산합니다.</strong> 유류비는 주행거리 ÷ 연비 × 유가, 정비비는 최근 2년 지출 평균에 노후 증가분을 더합니다.</li>
+          <li><strong>보험료·자동차세를 넣습니다.</strong> 보험료는 차량가액에 따라 다르므로 견적을 받아 확인합니다.</li>
+          <li><strong>금융비용을 더하고, 잔존가치를 뺍니다.</strong> (취득가 + 이자 + 운행비×기간) − 매각가 = TCO.</li>
+        </ol>
+        <p><a href="../calculators/total-cost.html">총유지비 계산기</a>에 취득가·보유 연수·잔존가치율을 넣으면 연간 감가상각과 총비용이 자동으로 나옵니다. 신차와 중고차를 각각 계산해 5년 값을 비교해 보세요.</p>
+
+        <h2 id="mistake"><span class="h-num">07</span>흔한 실수</h2>
+        <ul class="checklist warn">
+          <li>잔존가치를 실제 시세보다 높게 잡아 중고차를 과대평가</li>
+          <li>중고차 정비비를 '거의 안 든다'고 가정 (보증 종료 후 타이어·브레이크·현가장치 비용)</li>
+          <li>보험료 차이를 무시 (차량가액이 낮으면 보험료도 낮음)</li>
+          <li>취득세·등록비·탁송료를 빼고 차값만 비교</li>
+          <li>할부 이자를 TCO에서 누락</li>
+          <li>5년 뒤 매각 시점의 시장 상황(신차 가격 인상·전동화)을 반영하지 않음</li>
+        </ul>
+        <p>특히 중고차를 고를 때는 가격표보다 <strong>성능·상태 기록부</strong>를 먼저 보세요. 보험 처리 이력, 주행거리, 소유자 변경 횟수, 침수·화재 이력이 적혀 있고, 정비 이력은 제조사 서비스센터에서 조회할 수 있습니다. 같은 연식·가격이라도 사고 이력 한 건이 잔존가치를 10% 이상 떨어뜨릴 수 있으므로, TCO의 '예상 매각가'를 잡을 때 이 점을 반영해야 합니다.</p>
+        <p>구입 전에는 타이어 제조일자, 브레이크패드 두께, 엔진오일 상태, 냉각수 색, 하부 누유까지 확인하고, 가능하면 자격을 갖춘 정비사에게 점검을 맡기세요. 점검비 5만~10만 원은 구입 후 발견하는 수리비보다 거의 항상 쌉니다. 보증 기간이 남아 있는 차라면 이전 소유자의 보증 승계 가능 여부도 확인하세요.</p>
+
+        <h2 id="faq"><span class="h-num">08</span>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>중고차는 몇 년 된 것이 가장 가성비가 좋나요?</summary>
+            <div class="faq-body"><p>감가상각이 가장 큰 초기 2~3년을 지난 3~5년차가 흔히 꼽힙니다. 다만 보증 종료 시점(3~5년)과 소모품 교체 주기가 겹칠 수 있어, 구입 직후 타이어·브레이크·오일 교체 비용을 예비비로 잡아야 합니다. 주행거리 10만km 전후 차량은 미션·현가장치 점검이 중요합니다.</p></div>
+          </details>
+          <details>
+            <summary>감가상각이 적은 차종은 어떻게 찾나요?</summary>
+            <div class="faq-body"><p>중고차 시세에서 같은 차급·연식의 신차 대비 잔존가치율을 비교하면 됩니다. 일반적으로 인기 국산 SUV·경차·일부 수입 브랜드가 잔존가치가 높고, 대형 세단·고급 사양은 감가가 큰 편입니다. 색상·옵션·사고 이력도 시세에 큰 영향을 줍니다.</p></div>
+          </details>
+          <details>
+            <summary>전기차는 TCO가 유리한가요?</summary>
+            <div class="faq-body"><p>에너지 비용과 자동차세는 유리하지만, 차량 가격·보험료·배터리 잔존가치 리스크가 변수입니다. 주행거리가 많고 집·직장에 완속 충전기가 있을수록 유리합니다. <a href="../calculators/car-tax-fuel.html">자동차세·유류비 계산기</a>에서 에너지 비용 차이를 먼저 확인하세요.</p></div>
+          </details>
+          <details>
+            <summary>리스는 TCO에 어떻게 넣나요?</summary>
+            <div class="faq-body"><p>리스는 소유하지 않으므로 감가상각 대신 월 리스료(보험·세금 포함 여부 확인)를 기간별로 더합니다. 계약 종료 시 반환 조건·초과 주행 요금·손상 수리비도 TCO에 들어갑니다. 리스료에 보험이 포함되어 있으면 보험료를 중복으로 넣지 마세요.</p></div>
+          </details>
+        </div>
+
+        <div class="related">
+          <h2>함께 보면 좋은 글</h2>
+          <ul>
+            <li><a href="../calculators/total-cost.html">총유지비 계산기 — 감가상각 포함</a></li>
+            <li><a href="./oil-brake-pad-2026.html">정비 주기와 과잉정비 피하기</a></li>
+            <li><a href="./car-tax-prepay-2026.html">자동차세 연납으로 고정비 줄이기</a></li>
+          </ul>
+        </div>
+
+        <div class="pager">
+          <a href="./oil-brake-pad-2026.html"><span class="p-label">이전 글</span>← 엔진오일·브레이크패드 주기</a>
+          <a class="p-next" href="./toll-discount-2026.html"><span class="p-label">다음 글</span>고속도로 통행료 감면 →</a>
+        </div>
+
+        <div class="author-box">
+          <span class="avatar" aria-hidden="true">차</span>
+          <div>
+            <strong>차계부랩 편집팀</strong><br>
+            TCO 계산 방식과 감가상각 가정을 일반화해 정리했습니다. 잔존가치율은 시장 평균 가정이며, 특정 차종의 실제 시세와 다를 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">차</span>
+          <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+        </a>
+        <p>자동차 유지비를 숫자로 관리하는 계산기·가이드 허브. 2026년 한국 제도 기준으로 정리합니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="../calculators/total-cost.html">총유지비</a></li>
+          <li><a href="../calculators/insurance-mileage.html">마일리지 환급</a></li>
+          <li><a href="../calculators/tire-size.html">타이어 규격</a></li>
+          <li><a href="../calculators/car-tax-fuel.html">자동차세·유류비</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>가이드</h3>
+        <ul>
+          <li><a href="./insurance-mileage-2026.html">보험 환급 전략</a></li>
+          <li><a href="./tire-sidewall-2026.html">타이어 읽는 법</a></li>
+          <li><a href="./car-tax-prepay-2026.html">자동차세 연납</a></li>
+          <li><a href="./toll-discount-2026.html">통행료 감면</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> 차계부랩 · CarCost Kit. All rights reserved.</p>
+      <p>문의: asas907593@gmail.com</p>
+    </div>
+    <p class="footer-disclaimer">차계부랩의 계산 결과와 콘텐츠는 일반적인 정보 제공을 목적으로 하며, 법률·세무·정비에 대한 공식 판단을 대신하지 않습니다. 실제 세액·보험료·통행료는 관할 기관과 계약 조건에 따라 달라질 수 있으므로 위택스, 보험사, 한국도로공사 등 공식 안내를 함께 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../js/common.js"></script>
+</body>
+</html>

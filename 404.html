@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9540f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
+<title>페이지를 찾을 수 없습니다 (404) | 차계부랩</title>
+<meta name="description" content="요청하신 페이지를 찾을 수 없습니다. 차계부랩의 계산기와 가이드로 이동하세요.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" id="cssLink" href="./css/style.css">
+<style>
+  /* 스타일시트를 못 불러오는 환경을 위한 최소 대체 스타일 */
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif; background: #f3f4ef; color: #17222c; line-height: 1.7; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  .site-header { background: #fff; border-bottom: 2px solid #1b2733; }
+  .header-inner { display: flex; align-items: center; min-height: 66px; }
+  .brand { display: inline-flex; gap: 10px; align-items: center; color: #1b2733; text-decoration: none; }
+  .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: #c9540f; color: #fff; border-radius: 4px; font-weight: 800; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text small { font-size: .62rem; letter-spacing: .14em; color: #5d6f7b; }
+  .error-hero { padding: 70px 0; text-align: center; }
+  .error-code { margin: 0; font-size: 5rem; font-weight: 800; color: #c9540f; line-height: 1; }
+  .btn { display: inline-block; padding: 11px 18px; margin: 4px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+  .btn-primary { background: #1b2733; color: #fff; }
+  .btn-outline { border: 1px solid #1b2733; color: #1b2733; }
+  .grid { display: grid; gap: 18px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .card { background: #fff; border: 1px solid #d6dcd6; border-radius: 8px; padding: 20px; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+<script>
+  // 하위 경로(예: /car-cost-kit/계산기/...)에서도 스타일과 링크가 열리도록 기준 경로를 계산한다.
+  (function () {
+    var p = location.pathname;
+    var marker = '/car-cost-kit/';
+    var i = p.indexOf(marker);
+    var base = i >= 0 ? p.slice(0, i + marker.length) : '/';
+    document.getElementById('cssLink').href = base + 'css/style.css';
+    document.addEventListener('DOMContentLoaded', function () {
+      var links = document.querySelectorAll('[data-base-link]');
+      for (var k = 0; k < links.length; k++) {
+        links[k].setAttribute('href', base + links[k].getAttribute('data-base-link'));
+      }
+    });
+  })();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" data-base-link="index.html">
+      <span class="brand-mark" aria-hidden="true">차</span>
+      <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="error-hero">
+    <div class="wrap narrow">
+      <p class="error-code">404</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p class="lead">주소가 바뀌었거나, 링크가 잘못되었을 수 있습니다. 아래에서 필요한 계산기나 가이드를 찾아보세요.</p>
+      <div class="flex-wrap-gap" style="justify-content:center;margin-top:24px">
+        <a class="btn btn-primary" href="./index.html" data-base-link="index.html">홈으로</a>
+        <a class="btn btn-outline" href="./calculators/index.html" data-base-link="calculators/index.html">계산기</a>
+        <a class="btn btn-outline" href="./guides/index.html" data-base-link="guides/index.html">가이드</a>
+      </div>
+      <div class="grid grid-2" style="margin-top:38px;text-align:left">
+        <div class="card">
+          <h3>자주 찾는 계산기</h3>
+          <ul style="padding-left:1.1em;margin-bottom:0">
+            <li><a href="./calculators/total-cost.html" data-base-link="calculators/total-cost.html">총유지비 계산기</a></li>
+            <li><a href="./calculators/insurance-mileage.html" data-base-link="calculators/insurance-mileage.html">마일리지 환급 계산기</a></li>
+            <li><a href="./calculators/tire-size.html" data-base-link="calculators/tire-size.html">타이어 규격 계산기</a></li>
+            <li><a href="./calculators/car-tax-fuel.html" data-base-link="calculators/car-tax-fuel.html">자동차세·유류비 계산기</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>자주 찾는 가이드</h3>
+          <ul style="padding-left:1.1em;margin-bottom:0">
+            <li><a href="./guides/insurance-mileage-2026.html" data-base-link="guides/insurance-mileage-2026.html">보험 마일리지 환급 전략</a></li>
+            <li><a href="./guides/tire-sidewall-2026.html" data-base-link="guides/tire-sidewall-2026.html">타이어 옆면 읽는 법</a></li>
+            <li><a href="./guides/car-tax-prepay-2026.html" data-base-link="guides/car-tax-prepay-2026.html">자동차세 연납과 환급</a></li>
+            <li><a href="./guides/toll-discount-2026.html" data-base-link="guides/toll-discount-2026.html">통행료 감면 총정리</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border:0;padding-top:0">
+      <p>© <span id="year">2026</span> 차계부랩 · CarCost Kit.</p>
+      <p><a href="mailto:asas907593@gmail.com">asas907593@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>

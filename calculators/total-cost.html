@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b2733">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c9540f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
+<title>자동차 총유지비 계산기 (2026) | 월·연·km당 비용 | 차계부랩</title>
+<meta name="description" content="연간 주행거리, 연비, 유가, 보험료, 자동차세, 정비비, 감가상각을 넣으면 월·연 총유지비와 km당 비용, 항목별 비중을 바로 계산합니다. 2026년 유가 기준.">
+<link rel="canonical" href="https://asas907595-jpg.github.io/car-cost-kit/calculators/total-cost.html">
+<meta name="google-adsense-account" content="ca-pub-2724184968728867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="자동차 총유지비 계산기 | 차계부랩">
+<meta property="og:description" content="유류비·보험료·자동차세·정비·감가상각을 합친 실제 월 유지비를 계산합니다.">
+<meta property="og:url" content="https://asas907595-jpg.github.io/car-cost-kit/calculators/total-cost.html">
+<meta property="og:locale" content="ko_KR">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="차계부랩 홈">
+      <span class="brand-mark" aria-hidden="true">차</span>
+      <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="./index.html">계산기</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="./total-cost.html">총유지비</a>
+      <a href="./insurance-mileage.html">보험 환급</a>
+      <a href="./tire-size.html">타이어</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <noscript><div class="wrap"><p class="note note-amber" style="margin:16px 0">이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 결과가 표시됩니다.</p></div></noscript>
+  <nav class="crumbs wrap" aria-label="위치">
+    <ol>
+      <li><a href="../index.html">홈</a></li>
+      <li><a href="./index.html">계산기</a></li>
+      <li aria-current="page">총유지비</li>
+    </ol>
+  </nav>
+
+  <div class="page-intro">
+    <div class="wrap">
+      <span class="kicker">Calculator 01</span>
+      <h1>월간·연간 자동차 총유지비 계산기</h1>
+      <p>차를 사는 돈과 차를 굴리는 돈은 다릅니다. 유류비·보험료·자동차세·정비비·감가상각을 합쳐 <strong>월 얼마, 1km당 얼마</strong>인지 계산합니다. 값은 모두 브라우저 안에서만 처리됩니다.</p>
+    </div>
+  </div>
+
+  <section class="section-sm">
+    <div class="wrap calc-layout">
+
+      <form class="card calc-form" id="totalForm" autocomplete="off">
+        <h2>내 차의 1년 비용 입력</h2>
+        <p class="hint" style="margin-top:-6px">모르는 항목은 비워 두어도 됩니다. 기본값은 1,800cc급 승용차·연 1만 5,000km 기준입니다.</p>
+
+        <fieldset>
+          <legend>주행·연료</legend>
+          <div class="field">
+            <label for="tcKm">연간 주행거리</label>
+            <div class="input-unit"><input type="number" id="tcKm" value="15000" min="0" step="500" inputmode="numeric"><span class="unit">km</span></div>
+            <span class="hint">계기판의 1년 전 주행거리와 지금 주행거리의 차이입니다.</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="tcEff">차량 연비</label>
+              <div class="input-unit"><input type="number" id="tcEff" value="12" min="0" step="0.1" inputmode="decimal"><span class="unit">km/L</span></div>
+              <span class="hint">실주행 연비가 없으면 복합연비의 80~85%로 잡으세요.</span>
+            </div>
+            <div class="field">
+              <label for="tcFuel">유가</label>
+              <div class="input-unit"><input type="number" id="tcFuel" value="1847" min="0" step="1" inputmode="numeric"><span class="unit">원/L</span></div>
+              <span class="hint">2026년 12월 전국 휘발유 평균(오피넷) 기준.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>고정비·정비비</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="tcInsurance">연 보험료</label>
+              <div class="input-unit"><input type="number" id="tcInsurance" value="800000" min="0" step="10000" inputmode="numeric"><span class="unit">원</span></div>
+              <span class="hint">자동차보험 증권의 총 보험료.</span>
+            </div>
+            <div class="field">
+              <label for="tcTax">연 자동차세</label>
+              <div class="input-unit"><input type="number" id="tcTax" value="420000" min="0" step="10000" inputmode="numeric"><span class="unit">원</span></div>
+              <span class="hint">지방교육세 포함. <a href="./car-tax-fuel.html">자동차세 계산기</a>로 확인.</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="tcMaintenance">정비·소모품비</label>
+              <div class="input-unit"><input type="number" id="tcMaintenance" value="700000" min="0" step="10000" inputmode="numeric"><span class="unit">원</span></div>
+              <span class="hint">엔진오일·타이어·브레이크·검사 수수료 포함 연간 합계.</span>
+            </div>
+            <div class="field">
+              <label for="tcParking">주차·통행료</label>
+              <div class="input-unit"><input type="number" id="tcParking" value="480000" min="0" step="10000" inputmode="numeric"><span class="unit">원</span></div>
+              <span class="hint">월 4만 원이면 연 48만 원입니다.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>감가상각 (선택)</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="tcPrice">취득가격</label>
+              <div class="input-unit"><input type="number" id="tcPrice" value="32000000" min="0" step="100000" inputmode="numeric"><span class="unit">원</span></div>
+              <span class="hint">중고차라면 실제 구입가를 넣으세요.</span>
+            </div>
+            <div class="field">
+              <label for="tcYears">보유 예정 연수</label>
+              <div class="input-unit"><input type="number" id="tcYears" value="5" min="1" max="30" step="1" inputmode="numeric"><span class="unit">년</span></div>
+              <span class="hint">바꿀 때까지 쓸 기간.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="tcResidual">보유 후 예상 잔존가치율</label>
+            <div class="input-unit"><input type="number" id="tcResidual" value="50" min="0" max="100" step="1" inputmode="numeric"><span class="unit">%</span></div>
+            <span class="hint">5년 보유 시 국산차 45~55% 수준이 흔합니다. 보유 연수를 바꾸면 자동으로 제안값이 들어갑니다.</span>
+          </div>
+        </fieldset>
+
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="submit">결과 갱신</button>
+          <button class="btn btn-outline" type="reset">기본값으로</button>
+        </div>
+      </form>
+
+      <aside class="calc-result" aria-live="polite">
+        <p class="res-kicker">연간 총유지비</p>
+        <p class="res-main" id="tcAnnual">0원</p>
+        <p class="res-sub" id="tcMonthly">월 0원 · km당 0원</p>
+
+        <ul class="res-list">
+          <li><span>5년 누적</span><b id="tcFiveYear">–</b></li>
+          <li><span>유류비</span><b id="tcFuelCost">–</b></li>
+          <li><span>연간 주유량</span><b id="tcFuelDetail">–</b></li>
+          <li><span>감가상각</span><b id="tcDep">–</b></li>
+          <li><span>보유 후 잔존가치</span><b id="tcResidualValue">–</b></li>
+        </ul>
+
+        <div class="bar-list" id="tcBarList" aria-label="항목별 비중"></div>
+        <p class="res-note" id="tcHint">연간 주행거리와 항목을 입력하면 총유지비가 계산됩니다.</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section section-line">
+    <div class="wrap narrow prose">
+      <h2>계산 방식</h2>
+      <p>총유지비는 크게 세 덩어리입니다. <strong>운행할수록 늘어나는 비용</strong>(유류비, 통행료), <strong>차를 보유하는 동안 고정으로 나가는 비용</strong>(보험료, 자동차세), <strong>차의 가치가 줄어드는 비용</strong>(감가상각)입니다. 정비·소모품비는 운행거리와 시간에 모두 영향을 받습니다.</p>
+      <table>
+        <thead><tr><th>항목</th><th>계산식</th><th>성격</th></tr></thead>
+        <tbody>
+          <tr><td>유류비</td><td>연 주행거리 ÷ 연비 × 유가</td><td>변동비</td></tr>
+          <tr><td>보험료</td><td>연 보험료</td><td>고정비</td></tr>
+          <tr><td>자동차세</td><td>배기량 × cc당 세액 × (1−차령감면) × 1.3</td><td>고정비</td></tr>
+          <tr><td>정비·소모품</td><td>연간 지출 합계</td><td>준변동비</td></tr>
+          <tr><td>감가상각</td><td>취득가 × (1−잔존가치율) ÷ 보유 연수</td><td>매몰비용</td></tr>
+          <tr><td>km당 비용</td><td>연간 총비용 ÷ 연 주행거리</td><td>비교 지표</td></tr>
+        </tbody>
+      </table>
+      <p class="source">예시: 연 1만 5,000km, 연비 12km/L, 휘발유 1,847원이면 유류비는 1,250L × 1,847원 = 230만 8,750원입니다. 여기에 보험료 80만 원, 자동차세 42만 원, 정비 70만 원, 주차·통행료 48만 원, 취득가 3,200만 원·5년 보유·잔존 50%의 감가상각 320만 원을 더하면 연 790만 원대가 됩니다.</p>
+
+      <h2>숫자를 읽는 법</h2>
+      <h3>감가상각은 '나가는 돈'이 아니라 '줄어든 자산'입니다</h3>
+      <p>감가상각은 통장에서 빠져나가지 않지만, 차를 팔 때 실제로 회수하지 못하는 금액입니다. 월 현금흐름을 관리할 때는 감가상각을 빼고 보고, 차를 바꿀 시점을 판단할 때는 반드시 넣어야 합니다. 그래서 이 계산기는 감가상각을 별도 항목으로 표시합니다.</p>
+      <h3>km당 비용은 차급 비교에 유용합니다</h3>
+      <p>연 1만 5,000km에서 km당 500원이면 한 달 62만 원대입니다. 같은 차를 2만 km 탄다면 고정비가 분산되어 km당 비용은 낮아지지만, 총지출은 늘어납니다. "km당이 싸다"가 "덜 쓴다"는 뜻은 아닙니다.</p>
+      <div class="note">
+        <span class="note-title">숨은 비용 체크</span>
+        <p>보험료에는 긴급출동·특약이 포함되어 있고, 자동차세는 지자체 조례로 달라집니다. 정비비에는 정기검사(2년마다, 4년 후 매년) 수수료와 타이어 4짝 교체(4~6만 km)를 나눠 넣는 편이 현실적입니다.</p>
+      </div>
+
+      <h2>유지비를 줄이는 순서</h2>
+      <ol>
+        <li><strong>유류비</strong> — 급가속·공회전을 줄이고, 월 1회 공기압을 점검합니다. 공기압이 20% 낮으면 연료 소비가 3~5% 늘어난다는 안내가 일반적입니다.</li>
+        <li><strong>보험료</strong> — 연간 1만 5,000km 이하라면 <a href="./insurance-mileage.html">마일리지 특약</a>을 빠뜨리지 마세요. 최대 40% 안팎이 환급됩니다.</li>
+        <li><strong>자동차세</strong> — 1월 <a href="./car-tax-fuel.html">연납</a>으로 연세액의 약 4.58%를 아낄 수 있습니다.</li>
+        <li><strong>통행료</strong> — 경차·다자녀·친환경차 감면과 출퇴근 할인은 신청·등록이 필요합니다. <a href="../guides/toll-discount-2026.html">통행료 감면 정리</a>를 참고하세요.</li>
+      </ol>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>리스·할부 차량도 계산할 수 있나요?</summary>
+          <div class="faq-body"><p>네. 보험료·자동차세·유류비·정비비는 그대로 넣고, 감가상각 대신 월 리스료나 할부 원리금을 '정비·소모품비' 또는 별도 메모로 더하면 현금흐름 기준 총비용을 볼 수 있습니다. 리스는 잔존가치가 계약에 정해져 있으므로 감가상각을 따로 넣지 않는 편이 정확합니다.</p></div>
+        </details>
+        <details>
+          <summary>연비는 공인연비와 실연비 중 무엇을 넣어야 하나요?</summary>
+          <div class="faq-body"><p>실주행 연비를 넣는 것이 정확합니다. 최근 3회 주유에서 '주행거리 ÷ 주유량'으로 계산해 보세요. 실연비를 모른다면 복합연비의 80~85%를 적용하면 도심 주행에서 비교적 가깝습니다.</p></div>
+        </details>
+        <details>
+          <summary>전기차는 어떻게 계산하나요?</summary>
+          <div class="faq-body"><p>연비(km/L)와 유가 대신 'km/kWh'와 '원/kWh'를 넣으면 됩니다. 예를 들어 효율 5.5km/kWh, 충전 단가 300원/kWh, 연 1만 5,000km이면 연간 충전비는 약 81만 8,000원입니다. 자동차세는 배기량 대신 정액 13만 원을 넣고, <a href="./car-tax-fuel.html">자동차세·유류비 계산기</a>에서 두 차량을 나란히 비교할 수 있습니다.</p></div>
+        </details>
+      </div>
+
+      <div class="related">
+        <h2>함께 보면 좋은 글</h2>
+        <ul>
+          <li><a href="../guides/new-vs-used-tco-2026.html">신차 vs 중고차 TCO 비교 — 감가상각을 넣어야 하는 이유</a></li>
+          <li><a href="../guides/insurance-mileage-2026.html">마일리지 특약 환급 조건과 주행거리별 전략</a></li>
+          <li><a href="./car-tax-fuel.html">자동차세 연납 계산기 & 전기차 유류비 비교</a></li>
+        </ul>
+      </div>
+
+      <div class="author-box">
+        <span class="avatar" aria-hidden="true">차</span>
+        <div>
+          <strong>차계부랩 편집팀</strong><br>
+          자동차 유지비 관련 공개 자료(지방세법, 유료도로법 시행령, 보험사 공시, 오피넷 유가)를 확인해 계산기와 가이드를 정리합니다. 계산 결과는 참고용이며 실제 고지 금액과 다를 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">차</span>
+          <span class="brand-text"><strong>차계부랩</strong><small>CarCost Kit</small></span>
+        </a>
+        <p>자동차 유지비를 숫자로 관리하는 계산기·가이드 허브. 2026년 한국 제도 기준으로 정리합니다.</p>
+      </div>
+      <div>
+        <h3>계산기</h3>
+        <ul>
+          <li><a href="./total-cost.html">총유지비</a></li>
+          <li><a href="./insurance-mileage.html">마일리지 환급</a></li>
+          <li><a href="./tire-size.html">타이어 규격</a></li>
+          <li><a href="./car-tax-fuel.html">자동차세·유류비</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>가이드</h3>
+        <ul>
+          <li><a href="../guides/insurance-mileage-2026.html">보험 환급 전략</a></li>
+          <li><a href="../guides/tire-sidewall-2026.html">타이어 읽는 법</a></li>
+          <li><a href="../guides/car-tax-prepay-2026.html">자동차세 연납</a></li>
+          <li><a href="../guides/toll-discount-2026.html">통행료 감면</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> 차계부랩 · CarCost Kit. All rights reserved.</p>
+      <p>문의: asas907593@gmail.com</p>
+    </div>
+    <p class="footer-disclaimer">차계부랩의 계산 결과와 콘텐츠는 일반적인 정보 제공을 목적으로 하며, 법률·세무·정비에 대한 공식 판단을 대신하지 않습니다. 실제 세액·보험료·통행료는 관할 기관과 계약 조건에 따라 달라질 수 있으므로 위택스, 보험사, 한국도로공사 등 공식 안내를 함께 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../js/calc-total.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/ui-total.js"></script>
+</body>
+</html>
